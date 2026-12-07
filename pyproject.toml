@@ -1,0 +1,26 @@
+[project]
+name = "next-token-quantization"
+version = "0.1.0"
+requires-python = ">=3.11,<3.12"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.12,<2"]
+
+[project.optional-dependencies]
+cpu = ["torch==2.8.0", "pytest>=8,<10"]
+gpu = ["torch==2.8.0", "transformers>=4.57,<4.58", "accelerate>=1,<2", "bitsandbytes>=0.46,<0.50", "datasets>=3,<5", "huggingface-hub<1"]
+
+[tool.uv]
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]
+conflicts = [[{extra="cpu"}, {extra="gpu"}]]
+
+[tool.uv.sources]
+torch = [{ index="torch-cpu", extra="cpu" }, { index="torch-cu128", extra="gpu" }]
+
+[[tool.uv.index]]
+name = "torch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "torch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
